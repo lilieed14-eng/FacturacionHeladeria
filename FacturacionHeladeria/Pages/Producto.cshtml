@@ -1,0 +1,129 @@
+﻿@page
+@model FacturacionHeladeria.Pages.ProductoModel
+@{
+
+    //formulario para registrar o editar productos
+    <form method="post">
+        <h3>Registro de Productos</h3>
+        <hr />
+        <div>
+            <!--  campo oculto para Id   -->
+            <input asp-for="Producto.Id" type="hidden" class="form-control" />
+            <label for="Nombre" class="form-label">Nombre</label>
+            <input asp-for="Producto.Nombre" class="form-control" type="text" />
+        </div>
+
+        <div>
+            <!--  seleccion de categoria del producto   -->
+            <label class="form-label">Categoria</label>
+            <select asp-for="Producto.Categoria" class="form-control">
+                <option value="1">Helado</option>
+                <option value="2">Tarta</option>
+                <option value="3">Malteada</option>
+                <option value="4">Brownie</option>
+            </select>
+        </div>
+
+        <div>
+            <label class="form-label">Sabor</label>
+            <input asp-for="Producto.Sabor" class="form-control" type="text" />
+        </div>
+        <div>
+            <label class="form-label">Precio</label>
+            <input asp-for="Producto.Precio" class="form-control" type="text" />
+        </div>
+
+        <div>
+            <label class="form-label">Estatus</label>
+            <select asp-for="Producto.Estatus" class="form-control">
+                <option value="1">Disponible</option>
+                <option value="0">No disponible</option>
+            </select>
+        </div>
+
+        <div class="mt-4 text-end">
+            <button type="submit" asp-page-handler="" class="btn btn-outline-primary"> Guardar</button>
+        </div>
+
+
+
+    </form>
+    <!--  tabla para mostrar listas de productos registrados   -->
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Categoria</th>
+                <th>Sabor</th>
+                <th>Precio</th>
+                <th>Estatus</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @foreach (var item in Model.ListaProductos)
+            {
+                <tr>
+                    <td>@item.Nombre</td>
+                    <!--  convierte de numero a texto la categoria  -->
+                    <td>
+                        @(item.Categoria == 1 ? "Helado" :
+                                        item.Categoria == 2 ? "Tarta" :
+                                        item.Categoria == 3 ? "Malteada" :
+                                        item.Categoria == 4 ? "Brownie" : "Desconocido")
+                     </td>
+
+                    <td>@item.Sabor</td>
+                    <td>@item.Precio.ToString("#,###.00")</td>
+                    <td>@(item.Estatus == 1 ? " Disponible" : "No disponible")</td>
+                    <td>
+                        <!--  formulario para acciones (editar/eliminar)   -->
+                        <form method="post" style="display:inline;">
+                            <button asp-route-id="@item.Id"
+                                    asp-page-handler="Editar"
+                                    type="submit"
+                                    class="btn btn-sm btn-warning">
+                                Modificar
+                            </button>
+                            <button asp-route-id="@item.Id"
+                                    asp-page-handler="Eliminar"
+                                    type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                }
+
+        </tbody>
+    </table>
+    <!--  mensaje de exito   -->
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>
+            Swal.fire({
+              title: "Correcto!",
+              text: "@TempData["SuccessMessage"]",
+              icon: "success",
+              confirmButtonText:"Aceptar"
+            });
+        </script>
+    }
+
+    @if (TempData["ValidationMessage"] != null)
+    {
+        <script>
+            Swal.fire({
+              title: "Validación!",
+              text: "@TempData["ValidationMessage"]",
+              icon: "warning",
+              confirmButtonText:"Aceptar"
+            });
+        </script>
+    }
+
+}

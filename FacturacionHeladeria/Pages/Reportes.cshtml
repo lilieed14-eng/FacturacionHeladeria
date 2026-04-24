@@ -1,0 +1,124 @@
+﻿@page
+@model FacturacionHeladeria.Pages.ReportesModel
+@{
+    ViewData["Title"] = "Reportes";
+    string fmt(decimal v) => "RD$ " + v.ToString("N2");
+    bool tieneData = Model.Facturas.Any();
+}
+
+@* ── Filtro de fechas ── *@
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body py-3">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-sm-4 col-md-3">
+                <label class="form-label fw-semibold mb-1">Fecha Desde</label>
+                <input type="date" name="Desde" class="form-control"
+                       value="@Model.Desde.ToString("yyyy-MM-dd")" />
+            </div>
+            <div class="col-sm-4 col-md-3">
+                <label class="form-label fw-semibold mb-1">Fecha Hasta</label>
+                <input type="date" name="Hasta" class="form-control"
+                       value="@Model.Hasta.ToString("yyyy-MM-dd")" />
+            </div>
+            @if (tieneData)
+            {
+                <div class="col-sm-12 col-md-2">
+                    <button type="button" class="btn btn-outline-secondary w-100" onclick="imprimirReporte()">
+                        🖨️ Imprimir
+                    </button>
+                </div>
+            }
+        </form>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        function imprimirReporte() {
+            const desde = '@Model.Desde.ToString("dd/MM/yyyy")';
+            const hasta = '@Model.Hasta.ToString("dd/MM/yyyy")';
+
+            @if (tieneData)
+            {
+                    var r2 = Model.Resumen;
+                    <text>
+                        const PAD  = 80;
+                        const line = '='.repeat(PAD);
+                        const dash = '-'.repeat(PAD);
+
+                        function padR(s, n) { return String(s).substring(0, n).padEnd(n); }
+                        function padL(s, n) { return String(s).substring(0, n).padStart(n); }
+                        function centro(txt) { return txt.padStart(Math.floor((PAD + txt.length) / 2)).padEnd(PAD); }
+                        function fmtNum(n)   { return 'RD$ ' + parseFloat(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+                        let filasProd = '';
+                        @foreach (var p in r2.ProductosMasVendidos)
+                        {
+                                <text>filasProd += padR('@p.Nombre', 50) + padL('@p.Cantidad und', 15) + padL('RD$ @p.Total.ToString("N2")', 15) + '\n';</text>
+                        }
+
+                        let filasPago = '';
+                        @foreach (var m in r2.VentasPorMetodoPago)
+                        {
+                                <text>filasPago += padR('@m.Metodo', 50) + padL('@m.Cantidad fact.', 15) + padL('RD$ @m.Total.ToString("N2")', 15) + '\n';</text>
+                        }
+
+                        let filasFacturas = '';
+                        @foreach (var f in Model.Facturas)
+                        {
+                                <text>filasFacturas += padR('@f.NoFactura', 12) + padR('@f.Cliente.Replace("'", "").Substring(0, Math.Min(f.Cliente.Length, 22))', 22) + padR('@f.Fecha.ToString("dd/MM/yy HH:mm")', 14) + padR('@f.MetodoPago', 14) + padL('RD$ @f.Total.ToString("N2")', 18) + '\n';</text>
+                        }
+
+                        const cuerpo =
+                            centro('HELADERIA - REPORTE DE VENTAS') + '\n' +
+                            centro('Período: ' + desde + ' al ' + hasta) + '\n' +
+                            line + '\n\n' +
+                            centro('RESUMEN GENERAL') + '\n' +
+                            dash + '\n' +
+                            padR('Total facturas emitidas:', 40) + padL('@r2.TotalFacturas', 40) + '\n' +
+                            padR('Total subtotal:', 40)          + padL('RD$ @r2.TotalSubtotal.ToString("N2")', 40) + '\n' +
+                            padR('Total descuentos:', 40)         + padL('RD$ @r2.TotalDescuentos.ToString("N2")', 40) + '\n' +
+                            padR('TOTAL VENDIDO:', 40)            + padL('RD$ @r2.TotalVentas.ToString("N2")', 40) + '\n' +
+                            padR('Promedio por factura:', 40)     + padL('RD$ @r2.PromedioVenta.ToString("N2")', 40) + '\n' +
+                            padR('Venta máxima:', 40)             + padL('RD$ @r2.VentaMaxima.ToString("N2")', 40) + '\n\n' +
+                            centro('TOP PRODUCTOS VENDIDOS') + '\n' +
+                            dash + '\n' +
+                            padR('PRODUCTO', 50) + padL('CANTIDAD', 15) + padL('TOTAL', 15) + '\n' +
+                            dash + '\n' +
+                            filasProd + '\n' +
+                            centro('VENTAS POR MÉTODO DE PAGO') + '\n' +
+                            dash + '\n' +
+                            padR('MÉTODO', 50) + padL('FACTURAS', 15) + padL('TOTAL', 15) + '\n' +
+                            dash + '\n' +
+                            filasPago + '\n' +
+                            centro('DETALLE DE FACTURAS') + '\n' +
+                            dash + '\n' +
+                            padR('FACTURA', 12) + padR('CLIENTE', 22) + padR('FECHA', 14) + padR('MÉTODO', 14) + padL('TOTAL', 18) + '\n' +
+                            dash + '\n' +
+                            filasFacturas +
+                            line + '\n' +
+                            padR('TOTAL PERÍODO:', 62) + padL('RD$ @r2.TotalVentas.ToString("N2")', 18) + '\n' +
+                            line;
+
+                        const css =
+                            'body{font-family:"Courier New",monospace;font-size:11px;' +
+                            'width:720px;margin:0 auto;padding:16px;white-space:pre;line-height:1.5}' +
+                            '@@media print{body{width:100%;padding:0}}';
+
+                        const ventana = window.open('', '_blank', 'width=800,height=700');
+                        const style = ventana.document.createElement('style');
+                        style.textContent = css;
+                        ventana.document.head.appendChild(style);
+                        const meta = ventana.document.createElement('meta');
+                        meta.setAttribute('charset', 'utf-8');
+                        ventana.document.head.appendChild(meta);
+                        ventana.document.title = 'Reporte ' + desde + ' - ' + hasta;
+                        ventana.document.body.innerHTML = cuerpo;
+                        ventana.focus();
+                        //setTimeout(function() { ventana.print(); ventana.close(); }, 400);
+                    </text>
+            }
+        }
+    </script>
+}

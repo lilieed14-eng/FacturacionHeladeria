@@ -1,0 +1,173 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|c:\\users\\laptop\\onedrive\\desktop\\weathersystem\\facturacionheladeria\\facturacionheladeria\\pages\\inventario.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|solutionrelative:facturacionheladeria\\pages\\inventario.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|c:\\users\\laptop\\onedrive\\desktop\\weathersystem\\facturacionheladeria\\facturacionheladeria\\pages\\inventario.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|solutionrelative:facturacionheladeria\\pages\\inventario.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|c:\\users\\laptop\\onedrive\\desktop\\weathersystem\\facturacionheladeria\\facturacionheladeria\\pages\\producto.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|solutionrelative:facturacionheladeria\\pages\\producto.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|c:\\users\\laptop\\onedrive\\desktop\\weathersystem\\facturacionheladeria\\facturacionheladeria\\pages\\producto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|solutionrelative:facturacionheladeria\\pages\\producto.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Migrations\\20260418021533_TablaProducto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FacturacionHeladeria\\Migrations\\20260418021533_TablaProducto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|c:\\users\\laptop\\onedrive\\desktop\\weathersystem\\facturacionheladeria\\facturacionheladeria\\model\\inventario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|solutionrelative:facturacionheladeria\\model\\inventario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Migrations\\20260418025250_InventoryTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:FacturacionHeladeria\\Migrations\\20260418025250_InventoryTable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|c:\\users\\laptop\\onedrive\\desktop\\weathersystem\\facturacionheladeria\\facturacionheladeria\\model\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|solutionrelative:facturacionheladeria\\model\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|c:\\users\\laptop\\onedrive\\desktop\\weathersystem\\facturacionheladeria\\facturacionheladeria\\model\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1921651-EDDF-4F7A-A804-7B1DEDA38574}|FacturacionHeladeria\\FacturacionHeladeria.csproj|solutionrelative:facturacionheladeria\\model\\producto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "20260418025250_InventoryTable.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Migrations\\20260418025250_InventoryTable.cs",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Migrations\\20260418025250_InventoryTable.cs",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Migrations\\20260418025250_InventoryTable.cs",
+              "RelativeToolTip": "FacturacionHeladeria\\Migrations\\20260418025250_InventoryTable.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwBkAAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T02:52:50.484Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Inventario.cshtml",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Inventario.cshtml",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Pages\\Inventario.cshtml",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Inventario.cshtml",
+              "RelativeToolTip": "FacturacionHeladeria\\Pages\\Inventario.cshtml",
+              "ViewState": "AgIAADoAAAAAAAAAAAAYwEMAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T02:33:03.858Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Inventario.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Inventario.cshtml.cs",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Pages\\Inventario.cshtml.cs",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Inventario.cshtml.cs",
+              "RelativeToolTip": "FacturacionHeladeria\\Pages\\Inventario.cshtml.cs",
+              "ViewState": "AgIAAFoAAAAAAAAAAAAIwGcAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T02:33:11.78Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Inventario.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Model\\Inventario.cs",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Model\\Inventario.cs",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Model\\Inventario.cs",
+              "RelativeToolTip": "FacturacionHeladeria\\Model\\Inventario.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAuwAkAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T02:29:59.632Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "20260418021533_TablaProducto.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Migrations\\20260418021533_TablaProducto.cs",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Migrations\\20260418021533_TablaProducto.cs",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Migrations\\20260418021533_TablaProducto.cs",
+              "RelativeToolTip": "FacturacionHeladeria\\Migrations\\20260418021533_TablaProducto.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T02:15:33.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Producto.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Producto.cshtml.cs",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Pages\\Producto.cshtml.cs",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Producto.cshtml.cs",
+              "RelativeToolTip": "FacturacionHeladeria\\Pages\\Producto.cshtml.cs",
+              "ViewState": "AgIAAFIAAAAAAAAAAAAYwFwAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T02:04:21.589Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Producto.cshtml",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Producto.cshtml",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Pages\\Producto.cshtml",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Pages\\Producto.cshtml",
+              "RelativeToolTip": "FacturacionHeladeria\\Pages\\Producto.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-18T02:04:18.973Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Producto.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Model\\Producto.cs",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Model\\Producto.cs",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Model\\Producto.cs",
+              "RelativeToolTip": "FacturacionHeladeria\\Model\\Producto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T02:02:59.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Model\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "FacturacionHeladeria\\Model\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\Laptop\\OneDrive\\Desktop\\WeatherSystem\\FacturacionHeladeria\\FacturacionHeladeria\\Model\\AppDbContext.cs",
+              "RelativeToolTip": "FacturacionHeladeria\\Model\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-18T00:57:29.417Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

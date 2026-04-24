@@ -1,0 +1,118 @@
+﻿@page
+@model FacturacionHeladeria.Pages.LoginModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = null;
+
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--  Nombre de la web   -->
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+
+<!--  color del cuerpo de la pagina gris   -->
+<body class="bg-info">
+
+    <div class="container">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4 p-md-5">
+
+                        <div class="text-center mb-4">
+                            <h1 class="h3 fw-bold mb-1">Iniciar Sesión</h1>
+                            <p class="text-muted small">Ingresa tus credenciales para continuar</p>
+                        </div>
+                        <!--  mensaje de error cuando el ususario o contrasena es invalido  -->
+                        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                        {
+                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                @Model.ErrorMessage
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                            </div>
+                        }
+                        <!--  Entrada de datos   -->
+                        <form method="post">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">
+                                    Usuario
+                                </label>
+                                <input asp-for="Input.NombreUsuario"
+                                       class="form-control"
+                                       placeholder="Nombre de usuario"
+                                       autofocus />
+                                <span asp-validation-for="Input.NombreUsuario" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-4">
+                                <label asp-for="Input.Contrasena" class="form-label fw-semibold">
+                                    Contraseña
+                                </label>
+                                <div class="input-group">
+                                    <input asp-for="Input.Contrasena"
+                                           id="inputContrasena"
+                                           class="form-control"
+                                           type="password"
+                                           placeholder=""
+                                           autocomplete="current-password" />
+                                    <button class="btn btn-outline-secondary"
+                                            type="button"
+                                            id="toggleContrasena"
+                                            title="Mostrar / ocultar contraseña">
+                                        <!--  svg de la imagen   -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16" id="iconOjo">
+                                            <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z" />
+                                            <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                                <!--  mensaje de validacion   -->
+                                <span asp-validation-for="Input.Contrasena" class="text-danger small"></span>
+                            </div>
+                            <!--  para enviar la informacion a la base de datos -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    Ingresar
+                                </button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+                <p class="text-center text-muted small mt-3">
+                    &copy; @DateTime.Now.Year — Sistema de Gestión
+                </p>
+
+            </div>
+        </div>
+    </div>
+    <!--  libreria de bootstrap  -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+            const toggle = document.getElementById('toggleContrasena');
+            const input  = document.getElementById('inputContrasena');
+            const icon   = document.getElementById('iconOjo');
+
+            const eyePath     = 'M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z';
+            const eyeSlashPath = 'M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709zm-5.068 2.187a6 6 0 0 1-.9.073c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8l.195-.288c.335-.48.83-1.12 1.465-1.755.172-.174.35-.344.535-.51L2.66 4.74A7.03 7.03 0 0 0 0 8s3 5.5 8 5.5a7.03 7.03 0 0 0 2.79-.588l-.499-.487zM5.357 6.764A3.5 3.5 0 0 0 11.5 8a3.5 3.5 0 0 0-.703-2.088l-.97-.97A2.5 2.5 0 0 1 8 10.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 .073-.438l-.97-.97zM11.297 9.176A3.5 3.5 0 0 0 4.5 8a3.5 3.5 0 0 0 .703 2.088l.97.97A2.5 2.5 0 0 1 8 5.5a2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-.073.438l.97.97z M13.646 14.354l-12-12 .708-.708 12 12-.708.708z';
+
+            toggle.addEventListener('click', () => {
+                const isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                icon.querySelector('path').setAttribute('d', isPassword ? eyeSlashPath : eyePath);
+            });
+    </script>
+</body>
+</html>

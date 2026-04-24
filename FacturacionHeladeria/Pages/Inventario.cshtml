@@ -1,0 +1,124 @@
+﻿@page
+@model FacturacionHeladeria.Pages.InvetarioModel
+@{
+    <form method="post">
+        <h3>Stock de Inventario</h3>
+        <hr />
+
+        <div>
+            <input asp-for="Inventario.Id" type="hidden" class="form-control" />
+            <label class="form-label">Producto</label>
+            <select asp-for="Inventario.ProductoId" class="form-control">
+             
+                @foreach (var item in @Model.Productos)
+                    {
+                        <option value="@item.Id">@item.Nombre</option>
+                    }
+            </select>
+        </div>
+
+        <div>
+            <label class="form-label">Stock</label>
+            <input asp-for="Inventario.Stock" class="form-control" type="text" />
+        </div>
+
+        <div>
+            <label class="form-label">Stock Minimo</label>
+            <input asp-for="Inventario.StockMinimo" class="form-control" type="text" />
+        </div>
+
+        <div>
+            <label class="form-label">Estatus</label>
+            <select asp-for="Inventario.Estatus" class="form-control">
+                <option value="1">Activo</option>
+                <option value="0">Inactivo</option>
+            </select>
+        </div>
+
+        <div class="mt-4 text-end">
+            <button type="submit" asp-page-handler="" class="btn btn-outline-primary"> Guardar</button>
+        </div>
+
+
+
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre Producto</th>
+                <th>Stock</th>
+                <th>Stock Minimo</th>
+                <th>Nota</th>
+                <th>Estatus</th>
+                <th>Opciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.ListaInventarios)
+            {
+                <tr>
+                    <td>@item.Producto.Nombre</td>
+                    <td>@item.Stock.ToString("#,##0.00")</td>
+                    <td>@item.StockMinimo.ToString("#,##0.00")</td>
+                    <td> 
+                        @if(item.Stock == 0){
+                              <span class="badge rounded-pill text-bg-danger">Agotado</span>
+                        }
+                        else if (item.Stock < item.StockMinimo)
+                        {
+                                <span class="badge rounded-pill text-bg-warning">Por debajo del minimo</span>
+                         }
+                        else
+                         {
+                             <span class="badge rounded-pill text-bg-success">Buena existencia</span>
+                         }
+
+                    </td>
+                    <td>@(item.Estatus == 1 ? "Activo" : "Inactivo")</td>
+                    <td>
+                        <form method="post" style="display:inline;">
+                            <button asp-route-id="@item.Id"
+                                    asp-page-handler="Editar"
+                                    type="submit"
+                                    class="btn btn-sm btn-warning">
+                                Modificar
+                            </button>
+                            <button asp-route-id="@item.Id"
+                                    asp-page-handler="Eliminar"
+                                    type="submit"
+                                    class="btn btn-sm btn-danger">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                }
+
+        </tbody>
+    </table>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <script>
+            Swal.fire({
+              title: "Correcto!",
+              text: "@TempData["SuccessMessage"]",
+              icon: "success",
+              confirmButtonText:"Aceptar"
+            });
+        </script>
+    }
+
+    @if (TempData["ValidationMessage"] != null)
+    {
+        <script>
+            Swal.fire({
+              title: "Validación!",
+              text: "@TempData["ValidationMessage"]",
+              icon: "warning",
+              confirmButtonText:"Aceptar"
+            });
+        </script>
+    }
+}
